@@ -4,11 +4,18 @@
     "dockerComposeFile": [
         "../docker-compose.dev.yml"
     ],
+    "initializeCommand": ["bash", "${localWorkspaceFolder}/.devcontainer/initializeCommand.sh"],
+    "onCreateCommand": ["/bin/bash", "${containerWorkspaceFolder}/.devcontainer/onCreateCommand.sh"],
     "service": "laravel",
     "workspaceFolder": "/var/www/html",
     "mounts": [
-        "type=bind,source=/home/${localEnv:USER}/.ssh,target=/home/www-data/.ssh,readonly",
-        "type=bind,source=/home/${localEnv:USER}/.gitconfig,target=/home/www-data/.gitconfig,readonly"
+        "type=bind,source=${localEnv:HOME}/.ssh,target=/home/www-data/.ssh,readonly",
+        "type=bind,source=${localEnv:HOME}/.gitconfig,target=/home/www-data/.gitconfig,readonly",
+        //"type=bind,source=${localEnv:HOME}/.claude,target=/home/developer/.claude",
+        //"type=bind,source=${localEnv:HOME}/.claude.json,target=/home/developer/.claude.json",
+        "type=bind,source=${localEnv:HOME}/.config/opencode,target=/home/www-data/.config/opencode",
+        "type=bind,source=${localEnv:HOME}/.local/share/opencode,target=/home/www-data/.local/share/opencode",
+        "type=bind,source=${localEnv:HOME}/.local/state/opencode,target=/home/www-data/.local/state/opencode"
     ],
     "customizations": {
         "vscode": {
@@ -30,6 +37,7 @@
                 "pmneo.tsimporter"
             ],
             "settings": {
+                "remote.autoForwardPorts": false,
                 "html.format.wrapAttributes": "force-expand-multiline",
                 "js/ts.preferences.quoteStyle": "single",
                 "js/ts.format.semicolons": "remove",
@@ -41,12 +49,5 @@
         }
     },
     "remoteUser": "www-data",
-    "portsAttributes": {
-        "5173": {
-            "onAutoForward": "ignore"
-        }
-    },
-    "postCreateCommand": "chown -R 1000:1000 /var/www/html 2>/dev/null || true"
-    // "runServices": [],
-    // "shutdownAction": "none",
+    "shutdownAction": "stopCompose"
 }

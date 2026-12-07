@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "nuxt-ui": {
+      "commit": "2017e0a2220e5a1be6af40f747b013008c850562",
+      "computedHash": "b1163ed2a9609b0ed9a32ad21f721d5b2b2b0adb8f8b7e5facf049af75d3a98b",
+      "skillPath": "skills/nuxt-ui/SKILL.md",
+      "source": "nuxt/ui",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
