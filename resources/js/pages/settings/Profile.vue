@@ -80,9 +80,7 @@ watch(deleteModalOpen, async (open) => {
             variant="subtle"
         >
             <template #header>
-                <h2 class="text-base font-semibold">
-                    Profile information
-                </h2>
+                <h2 class="text-base font-semibold">Profile information</h2>
             </template>
 
             <form
@@ -125,9 +123,7 @@ watch(deleteModalOpen, async (open) => {
                     v-if="props.mustVerifyEmail && user && !user.emailVerifiedAt"
                     class="space-y-2"
                 >
-                    <p class="text-muted text-sm">
-                        Your email address is unverified.
-                    </p>
+                    <p class="text-muted text-sm">Your email address is unverified.</p>
                     <UButton
                         type="button"
                         color="neutral"
@@ -160,7 +156,8 @@ watch(deleteModalOpen, async (open) => {
                     <span
                         v-if="profileUpdateForm.recentlySuccessful"
                         class="text-muted text-sm"
-                    >Saved.</span>
+                        >Saved.</span
+                    >
                 </div>
             </form>
         </UCard>
@@ -170,9 +167,7 @@ watch(deleteModalOpen, async (open) => {
             variant="subtle"
         >
             <template #header>
-                <h2 class="text-base font-semibold text-error">
-                    Danger zone
-                </h2>
+                <h2 class="text-base font-semibold text-error">Danger zone</h2>
             </template>
 
             <p class="text-muted text-sm">

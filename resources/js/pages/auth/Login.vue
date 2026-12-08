@@ -40,12 +40,8 @@ function submit(): void {
     >
         <div class="space-y-6">
             <div class="space-y-1 text-center">
-                <h1 class="text-2xl font-semibold">
-                    Welcome back
-                </h1>
-                <p class="text-muted text-sm">
-                    Sign in to your account to continue.
-                </p>
+                <h1 class="text-2xl font-semibold">Welcome back</h1>
+                <p class="text-muted text-sm">Sign in to your account to continue.</p>
             </div>
 
             <UAlert
@@ -82,7 +78,8 @@ function submit(): void {
                         <label
                             for="password"
                             class="text-sm font-medium"
-                        >Password</label>
+                            >Password</label
+                        >
                         <Link
                             v-if="props.canResetPassword"
                             :href="route('password.request')"
@@ -132,7 +129,8 @@ function submit(): void {
                     <label
                         for="remember"
                         class="text-toned text-sm"
-                    >Remember me</label>
+                        >Remember me</label
+                    >
                 </div>
 
                 <UButton

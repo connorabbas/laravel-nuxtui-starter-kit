@@ -12,9 +12,7 @@ import SettingsLayout from '@/layouts/Settings.vue'
             variant="subtle"
         >
             <template #header>
-                <h2 class="text-base font-semibold">
-                    Color mode
-                </h2>
+                <h2 class="text-base font-semibold">Color mode</h2>
             </template>
 
             <div class="max-w-xs">

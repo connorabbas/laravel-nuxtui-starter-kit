@@ -3,20 +3,19 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
-        "build:ssr": "vite build && vite build --ssr",
-        "dev": "vite",
-        "lint": "eslint .",
-        "lint:fix": "eslint . --fix",
+        "build": "vp build",
+        "build:ssr": "vp build && vp build --ssr",
+        "dev": "vp dev",
+        "format": "vp fmt resources/js vite.config.ts",
+        "format:check": "npm run format -- --check",
+        "lint": "vp lint",
+        "lint:fix": "vp lint --fix",
         "typecheck": "vue-tsc --noEmit"
     },
     "devDependencies": {
-        "@eslint/js": "^9.37.0",
         "@types/node": "^24.7.2",
-        "@vue/eslint-config-typescript": "^14.6.0",
-        "eslint": "^9.37.0",
-        "eslint-plugin-vue": "^10.5.0",
-        "typescript-eslint": "^8.46.0",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+        "vite-plus": "1.9.0",
         "vue-tsc": "^3.1.1"
     },
     "dependencies": {
@@ -29,8 +28,11 @@
         "concurrently": "^9.2.1",
         "laravel-vite-plugin": "^3.1.0",
         "typescript": "^5.9.3",
-        "vite": "^8.0.0",
         "vue": "^3.5.22"
+    },
+    "overrides": {
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+        "vitest": "5.1.2"
     },
     "optionalDependencies": {
         "@rollup/rollup-linux-x64-gnu": "4.52.4",
