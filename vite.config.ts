@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
     return {
         lint: {
             plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'vue'],
-            options: { denyWarnings: true },
+            options: { denyWarnings: true, typeAware: true },
             rules: {
                 'typescript/no-explicit-any': 'off',
             },
@@ -35,7 +35,7 @@ export default defineConfig(({ mode }) => {
             singleQuote: true,
             semi: false,
             htmlWhitespaceSensitivity: 'css',
-            ignorePatterns: generatedFiles,
+            ignorePatterns: ['.github/**', 'composer.json', ...generatedFiles],
             overrides: [
                 {
                     files: ['**/*.vue'],
@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
             ui({
                 router: 'inertia',
                 components: {
-                    dirs: ['resources/js/components', 'resources/js/layouts', 'resources/js/pages'],
+                    dirs: ['resources/js/components'],
                 },
                 ui: {
                     colors: {
@@ -98,6 +98,7 @@ export default defineConfig(({ mode }) => {
             allowedHosts: devServerUrl ? [devServerUrl.hostname] : undefined,
             cors: devServerUrl ? { origin: env.APP_URL } : undefined,
             watch: {
+                ignored: ['**/vendor/**', '**/.agents/**', '**/.claude/**', '**/.cursor/**', '**/.junie/**'],
                 usePolling: env.VITE_USE_POLLING === 'true',
             },
         },

@@ -10,7 +10,7 @@ import AppRoot from '@/components/AppRoot.vue'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel Nuxt UI Starter'
 
-createInertiaApp({
+void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
     resolve: (name) =>
         resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
