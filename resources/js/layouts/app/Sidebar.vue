@@ -30,9 +30,9 @@ const groups = computed(() => [
                 label: item.label,
                 icon: item.icon,
                 to: item.to,
-                target: item.target
-            }))
-    }
+                target: item.target,
+            })),
+    },
 ])
 </script>
 

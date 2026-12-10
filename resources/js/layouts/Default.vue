@@ -15,14 +15,14 @@ const navMenuItems: NavigationMenuItem[] = [
         label: 'Laravel Docs',
         icon: 'i-lucide-book-open',
         to: 'https://laravel.com/docs/13.x',
-        target: '_blank'
+        target: '_blank',
     },
     {
         label: 'Nuxt UI Docs',
         icon: 'i-lucide-book-open',
         to: 'https://ui.nuxt.com/',
-        target: '_blank'
-    }
+        target: '_blank',
+    },
 ]
 </script>
 
@@ -106,9 +106,7 @@ const navMenuItems: NavigationMenuItem[] = [
 
         <UFooter>
             <template #left>
-                <p class="text-muted text-sm">
-                    Built with Nuxt UI • © {{ new Date().getFullYear() }}
-                </p>
+                <p class="text-muted text-sm">Built with Nuxt UI • © {{ new Date().getFullYear() }}</p>
             </template>
 
             <template #right>

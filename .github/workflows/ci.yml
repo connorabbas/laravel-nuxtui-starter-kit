@@ -24,14 +24,17 @@ jobs:
       - name: Install npm dependencies
         run: npm ci
 
+      - name: Check frontend formatting
+        run: npm run format:check
+
       - name: Lint frontend
         run: npm run lint
 
-      - name: Typecheck frontend
-        run: npm run typecheck
-
       - name: Build client and SSR assets
         run: npm run build:ssr
+
+      - name: Typecheck frontend
+        run: npm run typecheck
 
       - name: Upload frontend build artifact
         uses: actions/upload-artifact@v4

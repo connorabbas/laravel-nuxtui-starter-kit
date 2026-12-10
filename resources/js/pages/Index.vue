@@ -17,7 +17,7 @@ import DefaultLayout from '@/layouts/Default.vue'
                         to: 'https://ui.nuxt.com/docs/components',
                         target: '_blank',
                         trailingIcon: 'i-lucide-arrow-right',
-                        size: 'xl'
+                        size: 'xl',
                     },
                     {
                         label: 'Use this template',
@@ -26,8 +26,8 @@ import DefaultLayout from '@/layouts/Default.vue'
                         icon: 'simple-icons:github',
                         size: 'xl',
                         color: 'neutral',
-                        variant: 'subtle'
-                    }
+                        variant: 'subtle',
+                    },
                 ]"
             />
 
@@ -39,37 +39,39 @@ import DefaultLayout from '@/layouts/Default.vue'
                     {
                         icon: 'i-lucide-rocket',
                         title: 'Pre-configured development tooling',
-                        description: 'Pre-configured with TypeScript, ESLint, Tailwind CSS, and Vite. Focus on building features, not setting up tooling.'
+                        description:
+                            'Pre-configured with TypeScript, Tailwind CSS, and Vite+. Focus on building features, not setting up tooling.',
                     },
                     {
                         icon: 'i-lucide-palette',
                         title: 'Beautiful by default',
                         description:
-                            'Powered by Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.'
+                            'Powered by Nuxt UI\'s design system with automatic dark mode, consistent spacing, and polished components that look great out of the box.',
                     },
                     {
                         icon: 'i-lucide-zap',
                         title: 'Lightning fast',
                         description:
-                            'Optimized with Vite\'s blazing fast HMR, automatic code splitting, and tree-shaking. Your users will love the speed.'
+                            'Optimized with Vite\'s blazing fast HMR, automatic code splitting, and tree-shaking. Your users will love the speed.',
                     },
                     {
                         icon: 'i-lucide-blocks',
                         title: '100+ components included',
                         description:
-                            'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.'
+                            'Access Nuxt UI\'s comprehensive component library. From forms to navigation, everything is accessible, responsive, and customizable.',
                     },
                     {
                         icon: 'i-lucide-code-2',
                         title: 'Developer experience first',
                         description:
-                            'Auto-imports, hot module replacement, TypeScript support, and Vue DevTools integration. Write less boilerplate and ship more features.'
+                            'Auto-imports, hot module replacement, TypeScript support, and Vue DevTools integration. Write less boilerplate and ship more features.',
                     },
                     {
                         icon: 'i-lucide-shield-check',
                         title: 'Built for scale',
-                        description: 'Modern Vue 3 architecture with Composition API, proper error handling, and security best practices built-in.'
-                    }
+                        description:
+                            'Modern Vue 3 architecture with Composition API, proper error handling, and security best practices built-in.',
+                    },
                 ]"
             />
 
@@ -84,7 +86,7 @@ import DefaultLayout from '@/layouts/Default.vue'
                             to: 'https://ui.nuxt.com/docs/components',
                             target: '_blank',
                             trailingIcon: 'i-lucide-arrow-right',
-                            color: 'neutral'
+                            color: 'neutral',
                         },
                         {
                             label: 'View on GitHub',
@@ -92,8 +94,8 @@ import DefaultLayout from '@/layouts/Default.vue'
                             target: '_blank',
                             icon: 'simple-icons:github',
                             color: 'neutral',
-                            variant: 'outline'
-                        }
+                            variant: 'outline',
+                        },
                     ]"
                 />
             </UPageSection>

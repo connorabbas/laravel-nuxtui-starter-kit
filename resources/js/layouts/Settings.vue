@@ -19,26 +19,26 @@ const items = computed<NavigationMenuItem[]>(() => [
         label: 'Profile',
         icon: 'i-lucide-user-round',
         to: route('profile.edit'),
-        active: currentRoute.value === 'profile.edit'
+        active: currentRoute.value === 'profile.edit',
     },
     {
         label: 'Password',
         icon: 'i-lucide-key-round',
         to: route('settings.password.edit'),
-        active: currentRoute.value === 'settings.password.edit'
+        active: currentRoute.value === 'settings.password.edit',
     },
     {
         label: 'Two-Factor Auth',
         icon: 'i-lucide-shield-check',
         to: route('two-factor.show'),
-        active: currentRoute.value === 'two-factor.show'
+        active: currentRoute.value === 'two-factor.show',
     },
     {
         label: 'Appearance',
         icon: 'i-lucide-palette',
         to: route('appearance.edit'),
-        active: currentRoute.value === 'appearance.edit'
-    }
+        active: currentRoute.value === 'appearance.edit',
+    },
 ])
 </script>
 
