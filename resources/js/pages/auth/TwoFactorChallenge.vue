@@ -18,7 +18,9 @@ const heading = computed(() => {
 })
 
 const description = computed(() => {
-    return usingRecoveryCode.value ? 'Enter one of your recovery codes to continue.' : 'Enter the code from your authenticator application.'
+    return usingRecoveryCode.value
+        ? 'Enter one of your recovery codes to continue.'
+        : 'Enter the code from your authenticator application.'
 })
 
 const authenticationCodeIsComplete = computed(() => authenticationCode.value.join('').length === 6)

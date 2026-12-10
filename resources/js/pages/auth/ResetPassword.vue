@@ -41,12 +41,8 @@ function submit(): void {
     >
         <div class="space-y-6">
             <div class="space-y-1 text-center">
-                <h1 class="text-2xl font-semibold">
-                    Set a new password
-                </h1>
-                <p class="text-muted text-sm">
-                    Choose a secure password for your account.
-                </p>
+                <h1 class="text-2xl font-semibold">Set a new password</h1>
+                <p class="text-muted text-sm">Choose a secure password for your account.</p>
             </div>
 
             <form

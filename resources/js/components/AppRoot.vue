@@ -21,7 +21,7 @@ router.on('flash', (event) => {
             color: presentation.color,
             title: presentation.title,
             description: value.trim(),
-            icon: presentation.icon
+            icon: presentation.icon,
         })
     })
 })
@@ -29,19 +29,14 @@ router.on('flash', (event) => {
 router.on('httpException', (event) => {
     const responseBody = event.detail.response?.data as Partial<App.Data.ErrorToastResponseData> | undefined
 
-    if (
-        responseBody?.status
-        && responseBody?.errorSummary
-        && responseBody?.errorDetail
-        && responseBody?.errorIcon
-    ) {
+    if (responseBody?.status && responseBody?.errorSummary && responseBody?.errorDetail && responseBody?.errorIcon) {
         event.preventDefault()
 
         toast.add({
             color: responseBody.status >= 500 ? 'error' : 'warning',
             title: responseBody.errorSummary,
             description: responseBody.errorDetail,
-            icon: responseBody.errorIcon
+            icon: responseBody.errorIcon,
         })
     }
 })
@@ -53,7 +48,7 @@ router.on('networkError', (event) => {
         color: 'error',
         title: 'Connection Error',
         description: 'An unexpected error occurred while loading this page. Please try again.',
-        icon: 'i-lucide-wifi-off'
+        icon: 'i-lucide-wifi-off',
     })
 })
 </script>

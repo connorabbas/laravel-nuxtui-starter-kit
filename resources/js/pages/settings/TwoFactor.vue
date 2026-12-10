@@ -88,7 +88,7 @@ async function copySetupKey(): Promise<void> {
         toast.add({
             color: 'success',
             title: 'Setup code copied to clipboard',
-            icon: 'i-lucide-circle-check'
+            icon: 'i-lucide-circle-check',
         })
     })
 }
@@ -121,9 +121,7 @@ function regenerateRecoveryCodes(): void {
         >
             <template #header>
                 <div class="flex items-center justify-between gap-3">
-                    <h2 class="text-base font-semibold">
-                        Two-factor status
-                    </h2>
+                    <h2 class="text-base font-semibold">Two-factor status</h2>
                     <UBadge
                         :color="props.twoFactorEnabled ? 'success' : 'error'"
                         variant="subtle"
@@ -138,8 +136,8 @@ function regenerateRecoveryCodes(): void {
                     props.twoFactorEnabled
                         ? 'Your account is protected with two-factor authentication.'
                         : props.isConfirming
-                            ? 'Setup is in progress. Confirm your authenticator code to finish enabling two-factor authentication.'
-                            : 'Enable two-factor authentication to require a one-time code at login.'
+                          ? 'Setup is in progress. Confirm your authenticator code to finish enabling two-factor authentication.'
+                          : 'Enable two-factor authentication to require a one-time code at login.'
                 }}
             </p>
 
@@ -276,9 +274,7 @@ function regenerateRecoveryCodes(): void {
             variant="subtle"
         >
             <template #header>
-                <h2 class="text-base font-semibold">
-                    Recovery codes
-                </h2>
+                <h2 class="text-base font-semibold">Recovery codes</h2>
             </template>
 
             <p class="text-muted text-sm">
@@ -291,7 +287,8 @@ function regenerateRecoveryCodes(): void {
                     v-for="code in props.recoveryCodes"
                     :key="code"
                     class="text-sm"
-                >{{ code }}</code>
+                    >{{ code }}</code
+                >
             </div>
 
             <UButton

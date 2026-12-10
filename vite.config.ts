@@ -2,10 +2,17 @@ import vue from '@vitejs/plugin-vue'
 import laravel from 'laravel-vite-plugin'
 import { google } from 'laravel-vite-plugin/fonts'
 import path from 'path'
-import { defineConfig, loadEnv } from 'vite'
+import { defineConfig, lazyPlugins, loadEnv } from 'vite-plus'
 import ui from '@nuxt/ui/vite'
 
-// https://vitejs.dev/config/
+const generatedFiles = [
+    'auto-imports.d.ts',
+    'components.d.ts',
+    'resources/js/types/generated.d.ts',
+    'resources/js/types/typescript-transformer-manifest.json',
+    'resources/js/utils/route.ts',
+]
+
 export default defineConfig(({ mode }) => {
     // https://vite.dev/config/#using-environment-variables-in-config
     const env = loadEnv(mode, process.cwd(), '')
@@ -13,7 +20,30 @@ export default defineConfig(({ mode }) => {
     const devServerUrl = env.VITE_DEV_SERVER_URL ? new URL(env.VITE_DEV_SERVER_URL) : undefined
 
     return {
-        plugins: [
+        lint: {
+            plugins: ['eslint', 'typescript', 'unicorn', 'oxc', 'vue'],
+            options: { denyWarnings: true, typeAware: true },
+            rules: {
+                'typescript/no-explicit-any': 'off',
+            },
+            ignorePatterns: ['vendor/**', 'dist/**', 'public/**', 'bootstrap/ssr/**', 'storage/**', ...generatedFiles],
+        },
+        fmt: {
+            printWidth: 120,
+            tabWidth: 4,
+            endOfLine: 'lf',
+            singleQuote: true,
+            semi: false,
+            htmlWhitespaceSensitivity: 'css',
+            ignorePatterns: ['.github/**', 'composer.json', ...generatedFiles],
+            overrides: [
+                {
+                    files: ['**/*.vue'],
+                    options: { singleAttributePerLine: true },
+                },
+            ],
+        },
+        plugins: lazyPlugins(() => [
             laravel({
                 input: ['resources/js/app.ts'],
                 ssr: 'resources/js/ssr.ts',
@@ -25,10 +55,7 @@ export default defineConfig(({ mode }) => {
                         styles: ['normal', 'italic'],
                         subsets: ['latin'],
                         display: 'swap',
-                        preload: [
-                            { weight: 400 },
-                            { weight: 700 },
-                        ],
+                        preload: [{ weight: 400 }, { weight: 700 }],
                         fallbacks: ['system-ui', 'sans-serif'],
                     }),
                 ],
@@ -44,11 +71,7 @@ export default defineConfig(({ mode }) => {
             ui({
                 router: 'inertia',
                 components: {
-                    dirs: [
-                        'resources/js/components',
-                        'resources/js/layouts',
-                        'resources/js/pages',
-                    ],
+                    dirs: ['resources/js/components'],
                 },
                 ui: {
                     colors: {
@@ -61,7 +84,7 @@ export default defineConfig(({ mode }) => {
                     },
                 },
             }),
-        ],
+        ]),
         resolve: {
             alias: {
                 '@': path.resolve(__dirname, './resources/js'),
@@ -75,6 +98,7 @@ export default defineConfig(({ mode }) => {
             allowedHosts: devServerUrl ? [devServerUrl.hostname] : undefined,
             cors: devServerUrl ? { origin: env.APP_URL } : undefined,
             watch: {
+                ignored: ['**/vendor/**', '**/.agents/**', '**/.claude/**', '**/.cursor/**', '**/.junie/**'],
                 usePolling: env.VITE_USE_POLLING === 'true',
             },
         },
