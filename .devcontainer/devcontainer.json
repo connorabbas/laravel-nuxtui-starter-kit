@@ -26,7 +26,7 @@
                 "laravel.vscode-laravel",
                 "Vue.volar",
                 "hollowtree.vue-snippets",
-                "dbaeumer.vscode-eslint",
+                "VoidZero.vite-plus-extension-pack",
                 "EditorConfig.EditorConfig",
                 "bradlc.vscode-tailwindcss",
                 "eamodio.gitlens",
@@ -38,11 +38,25 @@
             ],
             "settings": {
                 "remote.autoForwardPorts": false,
-                "html.format.wrapAttributes": "force-expand-multiline",
+                "editor.formatOnSave": true,
+                "editor.formatOnSaveMode": "file",
+                "editor.codeActionsOnSave": {
+                    "source.fixAll.oxc": "explicit"
+                },
+                "js/ts.tsdk.path": "node_modules/typescript/lib",
+                "editor.linkedEditing": true,
                 "js/ts.preferences.quoteStyle": "single",
                 "js/ts.format.semicolons": "remove",
+                "oxc.disableNestedConfig": true,
+                "oxc.fmt.disableNestedConfig": true,
+                "[javascript]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                },
+                "[typescript]": {
+                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                },
                 "[vue]": {
-                    "editor.defaultFormatter": "Vue.volar",
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
                     "editor.tabSize": 4
                 }
             }

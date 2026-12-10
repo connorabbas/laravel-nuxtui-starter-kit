@@ -24,12 +24,8 @@ function submit(): void {
     >
         <div class="space-y-6">
             <div class="space-y-1 text-center">
-                <h1 class="text-2xl font-semibold">
-                    Forgot your password?
-                </h1>
-                <p class="text-muted text-sm">
-                    Enter your email and we will send you a reset link.
-                </p>
+                <h1 class="text-2xl font-semibold">Forgot your password?</h1>
+                <p class="text-muted text-sm">Enter your email and we will send you a reset link.</p>
             </div>
 
             <UAlert

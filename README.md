@@ -62,7 +62,7 @@ Redirect-based actions can set Inertia flash keys with explicit UI suffixes:
 
 - PHP 8.5 minimum (`^8.5`)
 - Composer 2+
-- Node.js 22.12.0+ on the Node 22 LTS line (used by CI and Docker); tooling also supports Node `^20.19.0 || >=22.12.0`
+- Node.js 22.18.0+ on the Node 22 LTS line (used by CI and Docker); Vite+ supports Node `^22.18.0 || ^24.11.0 || >=26.0.0`
 - npm 10+
 - SQLite/MySQL/PostgreSQL (tests default to in-memory SQLite)
 
@@ -122,8 +122,10 @@ npm run build:ssr
 ```bash
 vendor/bin/pint --dirty # format changed PHP files
 vendor/bin/pint         # format all PHP files
-npm run lint            # non-mutating ESLint check (also used in CI)
-npm run lint:fix         # apply ESLint fixes
+npm run format:check    # check frontend formatting with Oxfmt
+npm run format          # format frontend source and Vite config
+npm run lint            # check frontend code with Oxlint
+npm run lint:fix        # apply Oxlint fixes
 npm run typecheck       # vue-tsc --noEmit
 php artisan typescript:transform # regenerate TS contracts + route helper locally; commit the output
 ```

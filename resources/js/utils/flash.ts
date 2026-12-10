@@ -10,28 +10,28 @@ export const flashPresentationByTone: Record<FlashTone, FlashPresentation> = {
     success: {
         color: 'success',
         icon: 'i-lucide-circle-check',
-        title: 'Success'
+        title: 'Success',
     },
     info: {
         color: 'info',
         icon: 'i-lucide-info',
-        title: 'Info'
+        title: 'Info',
     },
     warning: {
         color: 'warning',
         icon: 'i-lucide-triangle-alert',
-        title: 'Warning'
+        title: 'Warning',
     },
     error: {
         color: 'error',
         icon: 'i-lucide-circle-x',
-        title: 'Error'
+        title: 'Error',
     },
     neutral: {
         color: 'neutral',
         icon: 'i-lucide-megaphone',
-        title: 'Notice'
-    }
+        title: 'Notice',
+    },
 }
 
 export function resolveFlashTone(key: string): FlashTone {
