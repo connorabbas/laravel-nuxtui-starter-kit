@@ -17,13 +17,13 @@ export function useAppLayout() {
                     label: 'Home',
                     icon: 'i-lucide-house',
                     to: '/',
-                    active: currentRoute.value === 'index'
+                    active: currentRoute.value === 'index',
                 },
                 {
                     label: 'Dashboard',
                     icon: 'i-lucide-layout-dashboard',
                     to: route('dashboard'),
-                    active: currentRoute.value === 'dashboard'
+                    active: currentRoute.value === 'dashboard',
                 },
                 {
                     label: 'Pagination',
@@ -34,48 +34,50 @@ export function useAppLayout() {
                             label: 'Basic table',
                             icon: 'i-lucide-table',
                             description: 'Minimal page and per-page pagination.',
-                            to: route('pagination.basic.table')
+                            to: route('pagination.basic.table'),
                         },
                         {
                             label: 'Basic cards',
                             icon: 'i-lucide-layout-grid',
                             description: 'Minimal card list using the pagination composable.',
-                            to: route('pagination.basic.cards')
+                            to: route('pagination.basic.cards'),
                         },
                         {
                             label: 'Advanced table',
                             icon: 'i-lucide-table',
                             description: 'Server-side pagination with Nuxt UI table sorting.',
-                            to: route('pagination.table')
+                            to: route('pagination.table'),
                         },
                         {
                             label: 'Advanced cards',
                             icon: 'i-lucide-layout-grid',
                             description: 'Manual card list using the same pagination composable.',
-                            to: route('pagination.cards')
-                        }
-                    ]
-                }
+                            to: route('pagination.cards'),
+                        },
+                    ],
+                },
             ],
             [
                 {
                     label: 'Laravel Docs',
                     icon: 'i-lucide-book-open',
                     to: 'https://laravel.com/docs/13.x',
-                    target: '_blank'
-                }
-            ]
+                    target: '_blank',
+                },
+            ],
         ]
     })
 
     const userMenuItems = computed<DropdownMenuItem[][]>(() => {
-        const items: DropdownMenuItem[][] = [[
-            {
-                label: 'Settings',
-                icon: 'i-lucide-settings',
-                to: route('profile.edit')
-            }
-        ]]
+        const items: DropdownMenuItem[][] = [
+            [
+                {
+                    label: 'Settings',
+                    icon: 'i-lucide-settings',
+                    to: route('profile.edit'),
+                },
+            ],
+        ]
 
         items.push([
             {
@@ -83,8 +85,8 @@ export function useAppLayout() {
                 icon: 'i-lucide-log-out',
                 onSelect: () => {
                     router.post(route('logout'))
-                }
-            }
+                },
+            },
         ])
 
         return items
@@ -94,6 +96,6 @@ export function useAppLayout() {
         currentRoute,
         navMenuItems,
         userMenuItems,
-        user
+        user,
     }
 }

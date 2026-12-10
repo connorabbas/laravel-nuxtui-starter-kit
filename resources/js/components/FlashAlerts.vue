@@ -21,10 +21,10 @@ const visibleAlerts = computed<FlashAlertItem[]>(() => {
 
     return flashEntries.reduce<FlashAlertItem[]>((alerts, [key, value]) => {
         if (
-            key.endsWith('_alert')
-            && typeof value === 'string'
-            && value.trim() !== ''
-            && !dismissedAlertKeys.value.includes(key)
+            key.endsWith('_alert') &&
+            typeof value === 'string' &&
+            value.trim() !== '' &&
+            !dismissedAlertKeys.value.includes(key)
         ) {
             const tone = resolveFlashTone(key)
             const presentation = flashPresentationByTone[tone]
@@ -34,7 +34,7 @@ const visibleAlerts = computed<FlashAlertItem[]>(() => {
                 color: presentation.color,
                 icon: presentation.icon,
                 title: presentation.title,
-                message: value.trim()
+                message: value.trim(),
             })
         }
 
@@ -53,7 +53,7 @@ watch(
     () => {
         dismissedAlertKeys.value = []
     },
-    { deep: true }
+    { deep: true },
 )
 </script>
 
