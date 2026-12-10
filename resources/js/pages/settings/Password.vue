@@ -51,9 +51,7 @@ function submit(): void {
             variant="subtle"
         >
             <template #header>
-                <h2 class="text-base font-semibold">
-                    Update password
-                </h2>
+                <h2 class="text-base font-semibold">Update password</h2>
             </template>
 
             <form
@@ -165,7 +163,8 @@ function submit(): void {
                     <span
                         v-if="updatePasswordForm.recentlySuccessful"
                         class="text-muted text-sm"
-                    >Saved.</span>
+                        >Saved.</span
+                    >
                 </div>
             </form>
         </UCard>

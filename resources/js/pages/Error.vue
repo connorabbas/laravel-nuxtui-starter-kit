@@ -22,14 +22,12 @@ const props = defineProps<{
             :error="{
                 statusCode: props.status,
                 statusMessage: props.title,
-                message: props.detail
+                message: props.detail,
             }"
         >
             <template #links>
                 <Link :href="props.homepageRoute">
-                    <UButton size="lg">
-                        Back to home
-                    </UButton>
+                    <UButton size="lg"> Back to home </UButton>
                 </Link>
             </template>
         </UError>

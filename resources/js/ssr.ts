@@ -16,17 +16,16 @@ createServer((page) => {
         page,
         render: renderToString,
         title: (title) => (title ? `${title} - ${appName}` : appName),
-        resolve: (name) => resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
+        resolve: (name) =>
+            resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue')),
         setup({ App, props, plugin }) {
             return createSSRApp({
-                render: () => h(AppRoot, {}, {
-                    default: () => h(App, props)
-                })
+                render: () => h(AppRoot, {}, { default: () => h(App, props) }),
             })
                 .use(plugin)
                 .use(head)
                 .use(ui)
-        }
+        },
     }).then(async (app) => {
         const payload = await renderSSRHead(head)
         app.head.push(payload.headTags)
