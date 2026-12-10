@@ -16,7 +16,10 @@ const props = defineProps<{
     query: App.Data.Users.UserIndexQueryData
 }>()
 
-const { applyQuery, processing, query, resultText, setPage, setPerPage } = usePaginatedQuery<App.Data.Users.UserIndexQueryData, App.Data.UserData>({
+const { applyQuery, processing, query, resultText, setPage, setPerPage } = usePaginatedQuery<
+    App.Data.Users.UserIndexQueryData,
+    App.Data.UserData
+>({
     route: route('pagination.table'),
     serverQuery: () => props.query,
     paginator: () => props.users,
@@ -30,16 +33,15 @@ const { setTableSorting, sortingIcon, tableSorting } = useTableQuerySorting({
     onSortChange: (sort) => {
         query.sort = sort
         applyQuery()
-    }
+    },
 })
 
 const columns: TableColumn<App.Data.UserData>[] = [
     { accessorKey: 'name', header: 'Name' },
     { accessorKey: 'email', header: 'Email' },
     { accessorKey: 'emailVerifiedAt', header: 'Verification' },
-    { accessorKey: 'createdAt', header: 'Created' }
+    { accessorKey: 'createdAt', header: 'Created' },
 ]
-
 </script>
 
 <template>
@@ -51,7 +53,15 @@ const columns: TableColumn<App.Data.UserData>[] = [
             <UPageHeader
                 title="Users"
                 description="A server-side Nuxt UI table backed by typed query props, filters, and safe sorting."
-                :links="[{ label: 'Cards', to: route('pagination.cards'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-layout-grid' }]"
+                :links="[
+                    {
+                        label: 'Cards',
+                        to: route('pagination.cards'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-layout-grid',
+                    },
+                ]"
             />
 
             <UPageBody id="users-results">

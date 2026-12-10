@@ -11,7 +11,10 @@ const props = defineProps<{
     query: App.Data.PaginatedData
 }>()
 
-const { processing, resetQuery, resultText, setPage, setPerPage } = usePaginatedQuery<App.Data.PaginatedData, App.Data.UserData>({
+const { processing, resetQuery, resultText, setPage, setPerPage } = usePaginatedQuery<
+    App.Data.PaginatedData,
+    App.Data.UserData
+>({
     route: route('pagination.basic.cards'),
     serverQuery: () => props.query,
     paginator: () => props.users,
@@ -29,8 +32,20 @@ const { processing, resetQuery, resultText, setPage, setPerPage } = usePaginated
                 title="Basic User Cards"
                 description="A minimal card-list example using only page and per-page query parameters."
                 :links="[
-                    { label: 'Basic table', to: route('pagination.basic.table'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-table' },
-                    { label: 'Advanced cards', to: route('pagination.cards'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-sliders-horizontal' }
+                    {
+                        label: 'Basic table',
+                        to: route('pagination.basic.table'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-table',
+                    },
+                    {
+                        label: 'Advanced cards',
+                        to: route('pagination.cards'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-sliders-horizontal',
+                    },
                 ]"
             />
 
@@ -57,14 +72,16 @@ const { processing, resetQuery, resultText, setPage, setPerPage } = usePaginated
                         icon="i-lucide-search-x"
                         title="No users found"
                         description="Reset the pagination query or add users to see results."
-                        :actions="[{
-                            label: 'Reset query',
-                            icon: 'i-lucide-rotate-ccw',
-                            color: 'neutral',
-                            variant: 'subtle',
-                            disabled: processing,
-                            onClick: resetQuery
-                        }]"
+                        :actions="[
+                            {
+                                label: 'Reset query',
+                                icon: 'i-lucide-rotate-ccw',
+                                color: 'neutral',
+                                variant: 'subtle',
+                                disabled: processing,
+                                onClick: resetQuery,
+                            },
+                        ]"
                     />
 
                     <template #footer>

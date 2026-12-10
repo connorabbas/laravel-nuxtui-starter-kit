@@ -36,8 +36,20 @@ const columns: TableColumn<App.Data.UserData>[] = [
                 title="Basic User Table"
                 description="A minimal Nuxt UI table example using only page and per-page query parameters."
                 :links="[
-                    { label: 'Basic cards', to: route('pagination.basic.cards'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-layout-grid' },
-                    { label: 'Advanced table', to: route('pagination.table'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-sliders-horizontal' }
+                    {
+                        label: 'Basic cards',
+                        to: route('pagination.basic.cards'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-layout-grid',
+                    },
+                    {
+                        label: 'Advanced table',
+                        to: route('pagination.table'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-sliders-horizontal',
+                    },
                 ]"
             />
 

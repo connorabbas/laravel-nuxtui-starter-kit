@@ -14,7 +14,10 @@ const props = defineProps<{
     query: App.Data.Users.UserIndexQueryData
 }>()
 
-const { applyQuery, processing, query, resetQuery, resultText, setPage, setPerPage } = usePaginatedQuery<App.Data.Users.UserIndexQueryData, App.Data.UserData>({
+const { applyQuery, processing, query, resetQuery, resultText, setPage, setPerPage } = usePaginatedQuery<
+    App.Data.Users.UserIndexQueryData,
+    App.Data.UserData
+>({
     route: route('pagination.cards'),
     serverQuery: () => props.query,
     paginator: () => props.users,
@@ -37,7 +40,15 @@ function setSort(value: App.Enums.UserSort): void {
             <UPageHeader
                 title="User Directory"
                 description="A regular paginated dataset rendered manually with cards, filters, and combined sort options."
-                :links="[{ label: 'Table', to: route('pagination.table'), color: 'neutral', variant: 'subtle', icon: 'i-lucide-table' }]"
+                :links="[
+                    {
+                        label: 'Table',
+                        to: route('pagination.table'),
+                        color: 'neutral',
+                        variant: 'subtle',
+                        icon: 'i-lucide-table',
+                    },
+                ]"
             />
 
             <UPageBody id="users-directory-results">
@@ -104,14 +115,16 @@ function setSort(value: App.Enums.UserSort): void {
                         icon="i-lucide-search-x"
                         title="No users found"
                         description="Try changing the search, filters, or date range."
-                        :actions="[{
-                            label: 'Reset query',
-                            icon: 'i-lucide-rotate-ccw',
-                            color: 'neutral',
-                            variant: 'subtle',
-                            disabled: processing,
-                            onClick: resetQuery
-                        }]"
+                        :actions="[
+                            {
+                                label: 'Reset query',
+                                icon: 'i-lucide-rotate-ccw',
+                                color: 'neutral',
+                                variant: 'subtle',
+                                disabled: processing,
+                                onClick: resetQuery,
+                            },
+                        ]"
                     />
 
                     <template #footer>

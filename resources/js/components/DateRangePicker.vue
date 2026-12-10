@@ -25,7 +25,7 @@ const end = defineModel<string | null>('end', { required: true })
 const dateFormatter = computed(() => new DateFormatter('en-US', { dateStyle: 'medium', timeZone: props.timeZone }))
 const breakpoints = useBreakpoints(breakpointsTailwind)
 const isDesktop = breakpoints.greaterOrEqual('sm')
-const numberOfMonths = computed(() => isDesktop.value ? 2 : 1)
+const numberOfMonths = computed(() => (isDesktop.value ? 2 : 1))
 
 const dateRange = computed<DateRangeValue | null>({
     get: () => {

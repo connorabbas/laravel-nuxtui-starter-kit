@@ -21,7 +21,9 @@ type UsePaginatedQueryOptions<TQuery extends PaginatedQuery, TItem> = {
     scrollTo?: string | HTMLElement | null
 }
 
-export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(options: UsePaginatedQueryOptions<TQuery, TItem>) {
+export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(
+    options: UsePaginatedQueryOptions<TQuery, TItem>,
+) {
     const processing = ref(false)
     const query = reactive(cloneQuery(toValue(options.serverQuery))) as TQuery
     const paginator = computed(() => toValue(options.paginator))
@@ -33,7 +35,7 @@ export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(options:
         lastItem: paginator.value.to,
         lastPage: paginator.value.last_page,
         perPage: paginator.value.per_page,
-        total: paginator.value.total
+        total: paginator.value.total,
     }))
 
     const resultText = computed(() => {
@@ -46,9 +48,13 @@ export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(options:
         return `Showing ${summary.firstItem}-${summary.lastItem} of ${summary.total} results · Page ${summary.currentPage} of ${summary.lastPage}`
     })
 
-    watch(() => toValue(options.serverQuery), (nextQuery) => {
-        replaceQuery(query, nextQuery)
-    }, { deep: true })
+    watch(
+        () => toValue(options.serverQuery),
+        (nextQuery) => {
+            replaceQuery(query, nextQuery)
+        },
+        { deep: true },
+    )
 
     function applyQuery(): void {
         query.page = 1
@@ -106,7 +112,7 @@ export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(options:
             },
             onCancel: () => {
                 restoreQuery(visitId)
-            }
+            },
         })
     }
 
@@ -129,7 +135,7 @@ export function usePaginatedQuery<TQuery extends PaginatedQuery, TItem>(options:
 
 function cloneQuery<TQuery extends object>(query: TQuery): TQuery {
     return Object.fromEntries(
-        Object.entries(toRaw(query)).map(([key, value]) => [key, Array.isArray(value) ? [...value] : value])
+        Object.entries(toRaw(query)).map(([key, value]) => [key, Array.isArray(value) ? [...value] : value]),
     ) as TQuery
 }
 
@@ -147,7 +153,7 @@ function serializeQuery<TQuery extends object>(query: TQuery): SerializedQueryRe
             .map(([key, value]) => [key, serializeQueryValue(value)])
             .filter(([, value]) => typeof value === 'string' || typeof value === 'number' || Array.isArray(value))
             .filter(([, value]) => value !== '')
-            .filter(([, value]) => !Array.isArray(value) || value.length > 0)
+            .filter(([, value]) => !Array.isArray(value) || value.length > 0),
     ) as SerializedQueryRecord
 }
 
@@ -158,7 +164,7 @@ function serializeQueryValue(value: QueryValue): SerializedQueryValue {
 
     if (Array.isArray(value)) {
         return value
-            .map((item) => typeof item === 'boolean' ? (item ? '1' : '0') : item)
+            .map((item) => (typeof item === 'boolean' ? (item ? '1' : '0') : item))
             .filter((item) => typeof item === 'string' || typeof item === 'number')
             .filter((item) => item !== '')
     }

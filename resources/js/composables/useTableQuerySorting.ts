@@ -22,9 +22,12 @@ type UseTableQuerySortingOptions<TSort extends QuerySortValue> = {
 export function useTableQuerySorting<TSort extends QuerySortValue>(options: UseTableQuerySortingOptions<TSort>) {
     const tableSorting = ref<SortingState>(resolveTableSorting(toValue(options.sort)))
 
-    watch(() => toValue(options.sort), (sort) => {
-        tableSorting.value = resolveTableSorting(sort)
-    })
+    watch(
+        () => toValue(options.sort),
+        (sort) => {
+            tableSorting.value = resolveTableSorting(sort)
+        },
+    )
 
     function setTableSorting(sorting: SortingState | undefined): void {
         tableSorting.value = sorting ?? []
@@ -75,6 +78,6 @@ export function useTableQuerySorting<TSort extends QuerySortValue>(options: UseT
     return {
         setTableSorting,
         sortingIcon,
-        tableSorting
+        tableSorting,
     }
 }

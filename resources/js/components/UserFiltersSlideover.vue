@@ -5,13 +5,16 @@ import { computed, ref } from 'vue'
 import DatePicker from '@/components/DatePicker.vue'
 import DateRangePicker from '@/components/DateRangePicker.vue'
 
-const props = withDefaults(defineProps<{
-    userFilterOptions: App.Data.FilterOptionData[]
-    verifiedFilterItems: App.Data.FilterOptionData[]
-    processing?: boolean
-}>(), {
-    processing: false
-})
+const props = withDefaults(
+    defineProps<{
+        userFilterOptions: App.Data.FilterOptionData[]
+        verifiedFilterItems: App.Data.FilterOptionData[]
+        processing?: boolean
+    }>(),
+    {
+        processing: false,
+    },
+)
 
 const emit = defineEmits<{
     apply: []
@@ -21,7 +24,7 @@ const search = defineModel<string | null>('search', { required: true })
 const userIds = defineModel<string[] | null, string, string[], string[]>('userIds', {
     required: true,
     get: (value) => value ?? [],
-    set: (value) => value.length > 0 ? value : null,
+    set: (value) => (value.length > 0 ? value : null),
 })
 const verified = defineModel<boolean | null>('verified', { required: true })
 const verifiedAt = defineModel<string | null>('verifiedAt', { required: true })

@@ -17,7 +17,7 @@ defineProps<{
             wrapper: 'min-w-0',
             body: 'min-w-0',
             title: 'break-words',
-            description: 'break-all'
+            description: 'break-all',
         }"
     >
         <div class="min-w-0 space-y-4">

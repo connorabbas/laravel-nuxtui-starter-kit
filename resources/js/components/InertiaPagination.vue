@@ -2,22 +2,25 @@
 import type { LengthAwarePaginator } from '@/types'
 import { useId } from 'vue'
 
-const props = withDefaults(defineProps<{
-    paginator: LengthAwarePaginator<T>
-    perPageOptions?: number[]
-    summary?: string
-    disabled?: boolean
-    showEdges?: boolean
-    siblingCount?: number
-    bordered?: boolean
-}>(), {
-    perPageOptions: () => [10, 25, 50],
-    summary: undefined,
-    disabled: false,
-    showEdges: false,
-    siblingCount: 1,
-    bordered: false
-})
+const props = withDefaults(
+    defineProps<{
+        paginator: LengthAwarePaginator<T>
+        perPageOptions?: number[]
+        summary?: string
+        disabled?: boolean
+        showEdges?: boolean
+        siblingCount?: number
+        bordered?: boolean
+    }>(),
+    {
+        perPageOptions: () => [10, 25, 50],
+        summary: undefined,
+        disabled: false,
+        showEdges: false,
+        siblingCount: 1,
+        bordered: false,
+    },
+)
 
 const emit = defineEmits<{
     page: [page: number]
