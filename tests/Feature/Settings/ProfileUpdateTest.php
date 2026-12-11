@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Inertia\Inertia;
 
 uses(Illuminate\Foundation\Testing\RefreshDatabase::class);
 
@@ -28,6 +29,12 @@ test('profile information can be updated', function () {
         ->assertSessionHasNoErrors()
         ->assertRedirect(route('profile.edit', absolute: false))
         ->assertInertiaFlash('success_toast', 'Profile information has been saved.');
+
+    $this->get(route('profile.edit'), [
+        'X-Inertia' => 'true',
+        'X-Inertia-Version' => Inertia::getVersion(),
+    ])->assertOk()
+        ->assertJsonPath('flash.success_toast', 'Profile information has been saved.');
 
     $user->refresh();
 

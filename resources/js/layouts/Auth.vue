@@ -24,14 +24,12 @@ const props = defineProps<{
                 variant="subtle"
                 class="absolute top-8 left-8 z-10 rounded-full"
             />
-            <UPageCard
-                class="w-full max-w-md"
-                variant="subtle"
-            >
-                <FlashAlerts class="mb-4" />
-
-                <slot />
-            </UPageCard>
+            <div class="flex w-full max-w-md flex-col gap-4">
+                <FlashAlerts />
+                <UPageCard variant="subtle">
+                    <slot />
+                </UPageCard>
+            </div>
         </div>
     </div>
 </template>

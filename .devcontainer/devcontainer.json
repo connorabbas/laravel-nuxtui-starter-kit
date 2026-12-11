@@ -38,25 +38,37 @@
             ],
             "settings": {
                 "remote.autoForwardPorts": false,
-                "editor.formatOnSave": true,
+                "editor.formatOnSave": false,
                 "editor.formatOnSaveMode": "file",
-                "editor.codeActionsOnSave": {
-                    "source.fixAll.oxc": "explicit"
-                },
                 "js/ts.tsdk.path": "node_modules/typescript/lib",
                 "editor.linkedEditing": true,
                 "js/ts.preferences.quoteStyle": "single",
                 "js/ts.format.semicolons": "remove",
                 "oxc.disableNestedConfig": true,
                 "oxc.fmt.disableNestedConfig": true,
+                "[php]": {
+                    "editor.formatOnSave": true
+                },
                 "[javascript]": {
-                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    }
                 },
                 "[typescript]": {
-                    "editor.defaultFormatter": "oxc.oxc-vscode"
+                    "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    }
                 },
                 "[vue]": {
                     "editor.defaultFormatter": "oxc.oxc-vscode",
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll.oxc": "explicit"
+                    },
                     "editor.tabSize": 4
                 }
             }
