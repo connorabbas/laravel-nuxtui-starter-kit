@@ -14,12 +14,6 @@ export function useAppLayout() {
         return [
             [
                 {
-                    label: 'Home',
-                    icon: 'i-lucide-house',
-                    to: '/',
-                    active: currentRoute.value === 'index',
-                },
-                {
                     label: 'Dashboard',
                     icon: 'i-lucide-layout-dashboard',
                     to: route('dashboard'),
@@ -30,7 +24,13 @@ export function useAppLayout() {
                 {
                     label: 'Laravel Docs',
                     icon: 'i-lucide-book-open',
-                    to: 'https://laravel.com/docs/13.x',
+                    to: 'https://laravel.com/php/docs/13.x',
+                    target: '_blank',
+                },
+                {
+                    label: 'Nuxt UI Docs',
+                    icon: 'i-lucide-book-open',
+                    to: 'https://ui.nuxt.com/',
                     target: '_blank',
                 },
             ],

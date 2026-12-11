@@ -7,6 +7,7 @@ import { useStorage } from '@vueuse/core'
 import AppLogo from '@/components/AppLogo.vue'
 import LaravelLogo from '@/components/LaravelLogo.vue'
 import FlashAlerts from '@/components/FlashAlerts.vue'
+import { route } from '@/utils/route'
 
 const props = defineProps<{
     pageTitle?: string
@@ -49,7 +50,7 @@ const groups = computed(() => [
             <template #header="{ collapsed }">
                 <div class="flex w-full justify-center">
                     <Link
-                        href="/"
+                        :href="route('dashboard')"
                         aria-label="Application logo"
                     >
                         <LaravelLogo

@@ -17,9 +17,17 @@ test('reset password link can be requested', function () {
 
     $user = User::factory()->create();
 
-    $this->post(route('password.email', absolute: false), ['email' => $user->email]);
+    $this->post(route('password.email', absolute: false), ['email' => $user->email])
+        ->assertInertiaFlash('success_alert', trans('passwords.sent'));
 
     Notification::assertSentTo($user, ResetPassword::class);
+});
+
+test('invalid password reset requests do not flash success', function () {
+    $this->from(route('password.request'))
+        ->post(route('password.email'), ['email' => 'not-an-email'])
+        ->assertSessionHasErrors('email')
+        ->assertInertiaFlashMissing('success_alert');
 });
 
 test('reset password screen can be rendered', function () {
@@ -55,7 +63,8 @@ test('password can be reset with valid token', function () {
 
         $response
             ->assertSessionHasNoErrors()
-            ->assertRedirect(route('login'));
+            ->assertRedirect(route('login'))
+            ->assertInertiaFlash('success_alert', trans('passwords.reset'));
 
         return true;
     });

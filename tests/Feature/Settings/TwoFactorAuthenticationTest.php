@@ -3,6 +3,7 @@
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Features;
 use PragmaRX\Google2FA\Google2FA;
 
 uses(RefreshDatabase::class);
@@ -19,13 +20,28 @@ test('user can enable two factor authentication', function () {
 
     $response->assertSessionHasNoErrors()
         ->assertRedirect(route('two-factor.show', absolute: false))
-        ->assertSessionHas('status', Fortify::TWO_FACTOR_AUTHENTICATION_ENABLED);
+        ->assertSessionHas('status', Fortify::TWO_FACTOR_AUTHENTICATION_ENABLED)
+        ->assertInertiaFlashMissing('success_toast');
 
     $user->refresh();
 
     expect($user->two_factor_secret)->not->toBeNull();
     expect($user->two_factor_recovery_codes)->not->toBeNull();
     expect($user->two_factor_confirmed_at)->toBeNull();
+});
+
+test('enabling two factor without confirmation flashes success', function () {
+    config([
+        'fortify.features' => [Features::twoFactorAuthentication()],
+        'fortify-options.two-factor-authentication.confirm' => false,
+    ]);
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->withSession(['auth.password_confirmed_at' => time()])
+        ->from(route('two-factor.show', absolute: false))
+        ->post(route('two-factor.enable', absolute: false))
+        ->assertInertiaFlash('success_toast', 'Two-factor authentication has been enabled.');
 });
 
 test('user can confirm two factor authentication and receives success toast flash', function () {
@@ -81,7 +97,8 @@ test('user can disable two factor authentication', function () {
 
     $response->assertSessionHasNoErrors()
         ->assertRedirect(route('two-factor.show', absolute: false))
-        ->assertSessionHas('status', Fortify::TWO_FACTOR_AUTHENTICATION_DISABLED);
+        ->assertSessionHas('status', Fortify::TWO_FACTOR_AUTHENTICATION_DISABLED)
+        ->assertInertiaFlash('success_toast', 'Two-factor authentication has been disabled.');
 
     $user->refresh();
 
@@ -102,7 +119,8 @@ test('invalid two factor confirmation code is shared as a string error', functio
             'X-Inertia' => 'true',
             'X-Inertia-Error-Bag' => 'confirmTwoFactorAuthentication',
         ])
-        ->assertSessionHasErrors('code', null, 'confirmTwoFactorAuthentication');
+        ->assertSessionHasErrors('code', null, 'confirmTwoFactorAuthentication')
+        ->assertInertiaFlashMissing('success_toast');
 
     $this->get(route('two-factor.show', absolute: false))
         ->assertInertia(fn (Inertia\Testing\AssertableInertia $page) => $page
