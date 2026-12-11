@@ -27,29 +27,29 @@ function submitLogout(): void {
                 <p class="text-muted text-sm">Check your inbox and click the verification link to continue.</p>
             </div>
 
-            <form @submit.prevent="resendVerificationEmail">
-                <UButton
-                    type="submit"
-                    block
-                    :loading="resendVerificationForm.processing"
-                    :disabled="resendVerificationForm.processing"
-                >
-                    Resend verification email
-                </UButton>
-            </form>
+            <div class="flex flex-wrap items-center gap-3">
+                <form @submit.prevent="resendVerificationEmail">
+                    <UButton
+                        type="submit"
+                        :loading="resendVerificationForm.processing"
+                        :disabled="resendVerificationForm.processing"
+                    >
+                        Resend verification email
+                    </UButton>
+                </form>
 
-            <form @submit.prevent="submitLogout">
-                <UButton
-                    type="submit"
-                    color="neutral"
-                    variant="soft"
-                    block
-                    :loading="logoutForm.processing"
-                    :disabled="logoutForm.processing"
-                >
-                    Log out
-                </UButton>
-            </form>
+                <form @submit.prevent="submitLogout">
+                    <UButton
+                        type="submit"
+                        color="neutral"
+                        variant="soft"
+                        :loading="logoutForm.processing"
+                        :disabled="logoutForm.processing"
+                    >
+                        Log out
+                    </UButton>
+                </form>
+            </div>
         </div>
     </AuthLayout>
 </template>

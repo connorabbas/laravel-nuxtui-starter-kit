@@ -72,16 +72,13 @@ watch(deleteModalOpen, async (open) => {
 <template>
     <SettingsLayout
         title="Profile"
-        description="Update your name, email address, and account details."
     >
         <UCard
+            title="Profile"
+            description="Update your name and email address"
             class="max-w-xl"
             variant="subtle"
         >
-            <template #header>
-                <h2 class="text-base font-semibold">Profile information</h2>
-            </template>
-
             <form
                 class="space-y-4"
                 @submit.prevent="updateProfile"
@@ -126,7 +123,7 @@ watch(deleteModalOpen, async (open) => {
                     <UButton
                         type="button"
                         color="neutral"
-                        variant="subtle"
+                        variant="soft"
                         size="sm"
                         :loading="resendVerificationForm.processing"
                         :disabled="resendVerificationForm.processing"
@@ -136,51 +133,41 @@ watch(deleteModalOpen, async (open) => {
                     </UButton>
                 </div>
 
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     <UButton
                         type="submit"
                         :loading="profileUpdateForm.processing"
                         :disabled="profileUpdateForm.processing"
                     >
-                        Save changes
+                        Save
                     </UButton>
 
-                    <span
-                        v-if="profileUpdateForm.recentlySuccessful"
-                        class="text-muted text-sm"
-                        >Saved.</span
-                    >
                 </div>
             </form>
         </UCard>
 
         <UCard
+            title="Delete account"
+            description="Delete your account and all of its resources"
             class="max-w-xl"
             variant="subtle"
         >
-            <template #header>
-                <h2 class="text-base font-semibold text-error">Danger zone</h2>
-            </template>
-
-            <p class="text-muted text-sm">
-                Deleting your account is irreversible. All related data will be permanently removed.
-            </p>
-
-            <div class="mt-4">
+            <UAlert
+                description="Please proceed with caution, this cannot be undone."
+                color="error"
+            />
+            <div class="mt-4 flex flex-wrap items-center gap-3">
                 <UModal
                     v-model:open="deleteModalOpen"
-                    title="Delete account"
-                    description="Enter your password to permanently delete your account."
+                    title="Are you sure you want to delete your account?"
+                    description="Once your account is deleted, all of its resources and data will also be permanently deleted. Please enter your password to confirm you would like to permanently delete your account."
+                    :ui="{ footer: 'flex-wrap justify-end gap-3' }"
                 >
-                    <UButton
-                        color="error"
-                        variant="soft"
-                    >
-                        Delete account
-                    </UButton>
+                    <UButton color="error"> Delete account </UButton>
 
                     <template #body>
                         <form
+                            id="delete-account-form"
                             class="space-y-4"
                             @submit.prevent="deleteAccount"
                         >
@@ -214,27 +201,26 @@ watch(deleteModalOpen, async (open) => {
                                     </template>
                                 </UInput>
                             </UFormField>
-
-                            <div class="flex justify-end gap-2">
-                                <UButton
-                                    type="button"
-                                    color="neutral"
-                                    variant="ghost"
-                                    @click="deleteModalOpen = false"
-                                >
-                                    Cancel
-                                </UButton>
-
-                                <UButton
-                                    type="submit"
-                                    color="error"
-                                    :loading="deleteAccountForm.processing"
-                                    :disabled="deleteAccountForm.processing"
-                                >
-                                    Delete account
-                                </UButton>
-                            </div>
                         </form>
+                    </template>
+                    <template #footer>
+                        <UButton
+                            type="button"
+                            color="neutral"
+                            variant="soft"
+                            @click="deleteModalOpen = false"
+                        >
+                            Cancel
+                        </UButton>
+                        <UButton
+                            type="submit"
+                            form="delete-account-form"
+                            color="error"
+                            :loading="deleteAccountForm.processing"
+                            :disabled="deleteAccountForm.processing"
+                        >
+                            Delete account
+                        </UButton>
                     </template>
                 </UModal>
             </div>

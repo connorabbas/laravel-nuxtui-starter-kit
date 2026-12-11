@@ -86,37 +86,32 @@ function regenerateRecoveryCodes(): void {
 </script>
 
 <template>
-    <SettingsLayout
-        title="Two-Factor Authentication"
-        description="Add an additional authentication step to protect your account."
-    >
+    <SettingsLayout title="Two-factor authentication">
         <UCard
+            title="Two-factor authentication"
+            description="Manage your two-factor authentication settings"
             class="max-w-xl"
             variant="subtle"
         >
-            <template #header>
-                <div class="flex items-center justify-between gap-3">
-                    <h2 class="text-base font-semibold">Two-factor status</h2>
-                    <UBadge
-                        :color="props.twoFactorEnabled ? 'success' : 'error'"
-                        variant="subtle"
-                    >
-                        {{ props.twoFactorEnabled ? 'Enabled' : 'Disabled' }}
-                    </UBadge>
-                </div>
-            </template>
+            <UBadge
+                :color="props.twoFactorEnabled ? 'success' : 'error'"
+                variant="subtle"
+                class="mb-4"
+            >
+                {{ props.twoFactorEnabled ? 'Enabled' : 'Disabled' }}
+            </UBadge>
 
             <p class="text-muted text-sm">
                 {{
                     props.twoFactorEnabled
-                        ? 'Your account is protected with two-factor authentication.'
+                        ? 'You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.'
                         : props.isConfirming
                           ? 'Setup is in progress. Confirm your authenticator code to finish enabling two-factor authentication.'
-                          : 'Enable two-factor authentication to require a one-time code at login.'
+                          : 'When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.'
                 }}
             </p>
 
-            <div class="mt-4 flex flex-wrap gap-2">
+            <div class="mt-4 flex flex-wrap items-center gap-3">
                 <UButton
                     v-if="!props.twoFactorEnabled && !props.isConfirming"
                     type="button"
@@ -129,8 +124,6 @@ function regenerateRecoveryCodes(): void {
 
                 <UButton
                     v-else-if="props.isConfirming"
-                    color="neutral"
-                    variant="subtle"
                     @click="setupModalOpen = true"
                 >
                     Continue setup
@@ -140,12 +133,11 @@ function regenerateRecoveryCodes(): void {
                     v-if="props.twoFactorEnabled"
                     type="button"
                     color="error"
-                    variant="soft"
                     :loading="disableTwoFactorForm.processing"
                     :disabled="disableTwoFactorForm.processing"
                     @click="disableTwoFactor"
                 >
-                    Disable two-factor
+                    Disable 2FA
                 </UButton>
             </div>
         </UCard>
@@ -155,10 +147,11 @@ function regenerateRecoveryCodes(): void {
             v-model:open="setupModalOpen"
             title="Enable Two-Factor Authentication"
             description="To finish enabling two-factor authentication, scan the QR code or enter the setup code in your authenticator app"
+            :ui="{ content: 'sm:max-w-md' }"
         >
             <template #body>
-                <div class="flex flex-col items-center space-y-5 text-center">
-                    <div class="relative z-10 overflow-hidden border border-default p-3 rounded-lg">
+                <div class="grid w-full gap-5 text-center">
+                    <div class="relative z-10 justify-self-center overflow-hidden border border-default p-3 rounded-lg">
                         <div
                             v-if="props.qrCode"
                             class="flex aspect-square size-full items-center justify-center"
@@ -168,14 +161,14 @@ function regenerateRecoveryCodes(): void {
 
                     <form
                         v-if="props.requiresConfirmation"
-                        class="w-full max-w-sm space-y-3 text-center"
+                        class="grid w-full gap-3 text-center"
                         @submit.prevent="submitConfirmationCode"
                     >
                         <UFormField
                             name="code"
                             :error="confirmForm.errors.code"
                         >
-                            <div class="flex justify-center">
+                            <div class="grid w-full justify-items-center">
                                 <UPinInput
                                     id="code"
                                     v-model="confirmationCode"
@@ -195,7 +188,7 @@ function regenerateRecoveryCodes(): void {
 
                         <UButton
                             type="submit"
-                            class="w-full flex justify-center"
+                            block
                             size="xl"
                             :loading="confirmForm.processing"
                             :disabled="confirmForm.processing || !confirmationCodeIsComplete"
@@ -206,7 +199,7 @@ function regenerateRecoveryCodes(): void {
 
                     <div
                         v-if="props.setupKey"
-                        class="w-full max-w-sm space-y-3 text-left"
+                        class="w-full space-y-3 text-left"
                     >
                         <USeparator label="or, enter the code manually" />
 
@@ -224,7 +217,7 @@ function regenerateRecoveryCodes(): void {
                                 type="button"
                                 color="neutral"
                                 variant="subtle"
-                                :icon="copied ? 'i-lucide-check' : 'i-lucide-copy'"
+                                :icon="copied ? 'i-lucide-copy-check' : 'i-lucide-copy'"
                                 :aria-label="copied ? 'Copied setup key' : 'Copy setup key'"
                                 :disabled="!clipboardSupported"
                                 @click="copySetupKey"
@@ -237,19 +230,12 @@ function regenerateRecoveryCodes(): void {
 
         <UCard
             v-if="props.twoFactorEnabled && props.recoveryCodes.length > 0"
+            title="2FA recovery codes"
+            description="Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager."
             class="max-w-xl"
             variant="subtle"
         >
-            <template #header>
-                <h2 class="text-base font-semibold">Recovery codes</h2>
-            </template>
-
-            <p class="text-muted text-sm">
-                Save these recovery codes in a secure place. They can be used if you lose access to your authenticator
-                app.
-            </p>
-
-            <div class="mt-4 grid gap-2 rounded-lg border border-default p-4 sm:grid-cols-2">
+            <div class="grid gap-2 rounded-lg border border-default p-4 sm:grid-cols-2">
                 <code
                     v-for="code in props.recoveryCodes"
                     :key="code"
@@ -258,17 +244,16 @@ function regenerateRecoveryCodes(): void {
                 >
             </div>
 
-            <UButton
-                type="button"
-                color="neutral"
-                variant="subtle"
-                class="mt-4"
-                :loading="regenerateRecoveryCodesForm.processing"
-                :disabled="regenerateRecoveryCodesForm.processing"
-                @click="regenerateRecoveryCodes"
-            >
-                Regenerate recovery codes
-            </UButton>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+                <UButton
+                    type="button"
+                    :loading="regenerateRecoveryCodesForm.processing"
+                    :disabled="regenerateRecoveryCodesForm.processing"
+                    @click="regenerateRecoveryCodes"
+                >
+                    Regenerate codes
+                </UButton>
+            </div>
         </UCard>
     </SettingsLayout>
 </template>
