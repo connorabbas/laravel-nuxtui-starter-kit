@@ -7,7 +7,6 @@ import SettingsLayout from '@/layouts/Settings.vue'
 import { route } from '@/utils/route'
 
 const props = defineProps<{
-    status?: string
     twoFactorEnabled: boolean
     requiresConfirmation: boolean
     isConfirming: boolean
@@ -29,30 +28,6 @@ const confirmForm = useForm<{ code: string }>({
 })
 
 const confirmationCodeIsComplete = computed(() => confirmationCode.value.join('').length === 6)
-
-const statusAlertDescription = computed<string | null>(() => {
-    if (!props.status) {
-        return null
-    }
-
-    if (props.status === 'two-factor-authentication-enabled') {
-        if (!props.twoFactorEnabled && props.isConfirming) {
-            return null
-        }
-
-        return 'Two-factor authentication has been enabled.'
-    }
-
-    if (props.status === 'two-factor-authentication-confirmed') {
-        return props.twoFactorEnabled ? 'Two-factor authentication confirmed and enabled successfully.' : null
-    }
-
-    if (props.status === 'two-factor-authentication-disabled') {
-        return !props.twoFactorEnabled ? 'Two-factor authentication has been disabled.' : null
-    }
-
-    return null
-})
 
 function submitConfirmationCode(): void {
     confirmForm.code = confirmationCode.value.map((digit) => String(digit)).join('')
@@ -140,14 +115,6 @@ function regenerateRecoveryCodes(): void {
                           : 'Enable two-factor authentication to require a one-time code at login.'
                 }}
             </p>
-
-            <UAlert
-                v-if="statusAlertDescription"
-                :description="statusAlertDescription"
-                color="success"
-                variant="subtle"
-                class="mt-4"
-            />
 
             <div class="mt-4 flex flex-wrap gap-2">
                 <UButton

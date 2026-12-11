@@ -11,9 +11,19 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
+use Laravel\Fortify\Contracts\EmailVerificationNotificationSentResponse as EmailVerificationNotificationSentResponseContract;
+use Laravel\Fortify\Contracts\PasswordResetResponse as PasswordResetResponseContract;
+use Laravel\Fortify\Contracts\SuccessfulPasswordResetLinkRequestResponse as SuccessfulPasswordResetLinkRequestResponseContract;
 use Laravel\Fortify\Contracts\TwoFactorConfirmedResponse as TwoFactorConfirmedResponseContract;
+use Laravel\Fortify\Contracts\TwoFactorDisabledResponse as TwoFactorDisabledResponseContract;
+use Laravel\Fortify\Contracts\TwoFactorEnabledResponse as TwoFactorEnabledResponseContract;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
+use Laravel\Fortify\Http\Responses\EmailVerificationNotificationSentResponse;
+use Laravel\Fortify\Http\Responses\PasswordResetResponse;
+use Laravel\Fortify\Http\Responses\SuccessfulPasswordResetLinkRequestResponse;
+use Laravel\Fortify\Http\Responses\TwoFactorDisabledResponse;
+use Laravel\Fortify\Http\Responses\TwoFactorEnabledResponse;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -22,6 +32,61 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->bind(EmailVerificationNotificationSentResponseContract::class, fn () => new class () extends EmailVerificationNotificationSentResponse {
+            public function toResponse($request)
+            {
+                if (! $request->wantsJson()) {
+                    Inertia::flash('success_alert', __('A new verification link has been sent to your email address.'));
+                }
+
+                return parent::toResponse($request);
+            }
+        });
+
+        $this->app->bind(SuccessfulPasswordResetLinkRequestResponseContract::class, fn ($app, array $parameters) => new class ($parameters['status']) extends SuccessfulPasswordResetLinkRequestResponse {
+            public function toResponse($request)
+            {
+                if (! $request->wantsJson()) {
+                    Inertia::flash('success_alert', trans($this->status));
+                }
+
+                return parent::toResponse($request);
+            }
+        });
+
+        $this->app->bind(PasswordResetResponseContract::class, fn ($app, array $parameters) => new class ($parameters['status']) extends PasswordResetResponse {
+            public function toResponse($request)
+            {
+                if (! $request->wantsJson()) {
+                    Inertia::flash('success_alert', trans($this->status));
+                }
+
+                return parent::toResponse($request);
+            }
+        });
+
+        $this->app->bind(TwoFactorEnabledResponseContract::class, fn () => new class () extends TwoFactorEnabledResponse {
+            public function toResponse($request)
+            {
+                if (! $request->wantsJson() && $request->user()->hasEnabledTwoFactorAuthentication()) {
+                    Inertia::flash('success_toast', __('Two-factor authentication has been enabled.'));
+                }
+
+                return parent::toResponse($request);
+            }
+        });
+
+        $this->app->bind(TwoFactorDisabledResponseContract::class, fn () => new class () extends TwoFactorDisabledResponse {
+            public function toResponse($request)
+            {
+                if (! $request->wantsJson()) {
+                    Inertia::flash('success_toast', __('Two-factor authentication has been disabled.'));
+                }
+
+                return parent::toResponse($request);
+            }
+        });
+
         $this->app->instance(
             TwoFactorConfirmedResponseContract::class,
             new class () implements TwoFactorConfirmedResponseContract {

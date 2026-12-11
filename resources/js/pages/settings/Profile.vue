@@ -7,7 +7,6 @@ import { route } from '@/utils/route'
 
 const props = defineProps<{
     mustVerifyEmail: boolean
-    status?: string
 }>()
 
 const page = usePage()
@@ -136,13 +135,6 @@ watch(deleteModalOpen, async (open) => {
                         Resend verification email
                     </UButton>
                 </div>
-
-                <UAlert
-                    v-if="props.status === 'verification-link-sent'"
-                    color="success"
-                    title="Verification link sent"
-                    description="A new verification link has been sent to your email address."
-                />
 
                 <div class="flex items-center gap-3">
                     <UButton
