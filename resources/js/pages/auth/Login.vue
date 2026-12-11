@@ -6,7 +6,6 @@ import AuthLayout from '@/layouts/Auth.vue'
 import { route } from '@/utils/route'
 
 const props = defineProps<{
-    status?: string
     canResetPassword: boolean
     canRegister: boolean
 }>()
@@ -43,13 +42,6 @@ function submit(): void {
                 <h1 class="text-2xl font-semibold">Welcome back</h1>
                 <p class="text-muted text-sm">Sign in to your account to continue.</p>
             </div>
-
-            <UAlert
-                v-if="props.status"
-                color="success"
-                icon="i-lucide-circle-check"
-                :description="props.status"
-            />
 
             <form
                 class="space-y-5"
