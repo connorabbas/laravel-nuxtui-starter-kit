@@ -5,6 +5,7 @@ import { Link } from '@inertiajs/vue3'
 import { useAppLayout } from '@/composables/useAppLayout'
 import AppLogo from '@/components/AppLogo.vue'
 import FlashAlerts from '@/components/FlashAlerts.vue'
+import { route } from '@/utils/route'
 
 const props = defineProps<{
     pageTitle?: string
@@ -19,7 +20,7 @@ const { navMenuItems, userMenuItems, user } = useAppLayout()
         <UHeader>
             <template #left>
                 <Link
-                    href="/"
+                    :href="route('dashboard')"
                     aria-label="Application logo"
                 >
                     <AppLogo class="h-6 w-auto shrink-0" />
