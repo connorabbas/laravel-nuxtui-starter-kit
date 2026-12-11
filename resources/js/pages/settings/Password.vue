@@ -42,9 +42,7 @@ function submit(): void {
 </script>
 
 <template>
-    <SettingsLayout
-        title="Password"
-    >
+    <SettingsLayout title="Password">
         <UCard
             title="Update password"
             description="Ensure your account is using a long, random password to stay secure"
@@ -156,7 +154,6 @@ function submit(): void {
                     >
                         Save
                     </UButton>
-
                 </div>
             </form>
         </UCard>

@@ -70,9 +70,7 @@ watch(deleteModalOpen, async (open) => {
 </script>
 
 <template>
-    <SettingsLayout
-        title="Profile"
-    >
+    <SettingsLayout title="Profile">
         <UCard
             title="Profile"
             description="Update your name and email address"
@@ -141,7 +139,6 @@ watch(deleteModalOpen, async (open) => {
                     >
                         Save
                     </UButton>
-
                 </div>
             </form>
         </UCard>

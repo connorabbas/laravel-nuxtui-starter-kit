@@ -3,9 +3,7 @@ import SettingsLayout from '@/layouts/Settings.vue'
 </script>
 
 <template>
-    <SettingsLayout
-        title="Appearance"
-    >
+    <SettingsLayout title="Appearance">
         <UCard
             title="Appearance settings"
             description="Update the appearance settings for your account"

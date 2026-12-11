@@ -5,12 +5,15 @@ import AppLayout from '@/layouts/app/Index.vue'
 import { useAppLayout } from '@/composables/useAppLayout'
 import { route } from '@/utils/route'
 
-const props = withDefaults(defineProps<{
-    title: string
-    description?: string
-}>(), {
-    description: 'Manage your profile and account settings',
-})
+const props = withDefaults(
+    defineProps<{
+        title: string
+        description?: string
+    }>(),
+    {
+        description: 'Manage your profile and account settings',
+    },
+)
 
 const { currentRoute } = useAppLayout()
 

@@ -68,7 +68,7 @@ class FortifyServiceProvider extends ServiceProvider
         $this->app->bind(TwoFactorEnabledResponseContract::class, fn () => new class () extends TwoFactorEnabledResponse {
             public function toResponse($request)
             {
-                if (! $request->wantsJson() && $request->user()->hasEnabledTwoFactorAuthentication()) {
+                if (! $request->wantsJson() && $request->user()?->hasEnabledTwoFactorAuthentication()) {
                     Inertia::flash('success_toast', __('Two-factor authentication has been enabled.'));
                 }
 
