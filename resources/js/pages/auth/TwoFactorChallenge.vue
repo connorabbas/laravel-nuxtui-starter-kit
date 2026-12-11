@@ -120,8 +120,7 @@ function toggleChallengeType(): void {
                 <UButton
                     type="button"
                     color="neutral"
-                    variant="ghost"
-                    block
+                    variant="soft"
                     @click="toggleChallengeType"
                 >
                     {{ usingRecoveryCode ? 'Use an authentication code' : 'Use a recovery code' }}

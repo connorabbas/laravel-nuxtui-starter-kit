@@ -42,18 +42,13 @@ function submit(): void {
 </script>
 
 <template>
-    <SettingsLayout
-        title="Password"
-        description="Update your password to keep your account secure."
-    >
+    <SettingsLayout title="Password">
         <UCard
+            title="Update password"
+            description="Ensure your account is using a long, random password to stay secure"
             class="max-w-xl"
             variant="subtle"
         >
-            <template #header>
-                <h2 class="text-base font-semibold">Update password</h2>
-            </template>
-
             <form
                 class="space-y-4"
                 @submit.prevent="submit"
@@ -122,7 +117,7 @@ function submit(): void {
 
                 <UFormField
                     name="password_confirmation"
-                    label="Confirm new password"
+                    label="Confirm password"
                     required
                     :error="updatePasswordForm.errors?.password_confirmation"
                 >
@@ -151,20 +146,14 @@ function submit(): void {
                     </UInput>
                 </UFormField>
 
-                <div class="flex items-center gap-3">
+                <div class="flex flex-wrap items-center gap-3">
                     <UButton
                         type="submit"
                         :loading="updatePasswordForm.processing"
                         :disabled="updatePasswordForm.processing"
                     >
-                        Save password
+                        Save
                     </UButton>
-
-                    <span
-                        v-if="updatePasswordForm.recentlySuccessful"
-                        class="text-muted text-sm"
-                        >Saved.</span
-                    >
                 </div>
             </form>
         </UCard>
