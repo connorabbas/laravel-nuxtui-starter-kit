@@ -8,7 +8,7 @@ use Inertia\Inertia;
 
 Route::get('/', function () {
     return Inertia::render('Index');
-})->name('index');
+})->middleware('guest')->name('index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
